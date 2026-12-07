@@ -540,3 +540,85 @@
 		bias-pull-up;
 	};
 };
+
+/* H8: Detach pwm-fan from kernel thermal zones so userspace owns pwm1,
+ * while preserving SoC passive/hot/critical trips and restoring GPU throttling.
+ */
+&{/thermal-zones} {
+	cpu0-thermal {
+		/delete-property/ polling-delay;
+		/delete-node/ cooling-maps;
+
+		trips {
+			/delete-node/ cpu-active0;
+			/delete-node/ cpu-active1;
+			/delete-node/ cpu-active2;
+			/delete-node/ cpu-active3;
+			/delete-node/ cpu-active4;
+			/delete-node/ cpu-active5;
+			/delete-node/ cpu-active6;
+			/delete-node/ cpu-active7;
+		};
+	};
+
+	cpu3-bottom-thermal {
+		/delete-property/ polling-delay;
+		/delete-node/ cooling-maps;
+
+		trips {
+			/delete-node/ cpu-active0;
+			/delete-node/ cpu-active1;
+			/delete-node/ cpu-active2;
+			/delete-node/ cpu-active3;
+			/delete-node/ cpu-active4;
+			/delete-node/ cpu-active5;
+			/delete-node/ cpu-active6;
+			/delete-node/ cpu-active7;
+		};
+	};
+
+	cpu7-bottom-thermal {
+		/delete-property/ polling-delay;
+		/delete-node/ cooling-maps;
+
+		trips {
+			/delete-node/ cpu-active0;
+			/delete-node/ cpu-active1;
+			/delete-node/ cpu-active2;
+			/delete-node/ cpu-active3;
+			/delete-node/ cpu-active4;
+			/delete-node/ cpu-active5;
+			/delete-node/ cpu-active6;
+			/delete-node/ cpu-active7;
+		};
+	};
+
+	gpuss-0-thermal {
+		/delete-property/ polling-delay;
+
+		trips {
+			/delete-node/ gpu-active0;
+			/delete-node/ gpu-active1;
+			/delete-node/ gpu-active2;
+			/delete-node/ gpu-active3;
+			/delete-node/ gpu-active4;
+			/delete-node/ gpu-active5;
+			/delete-node/ gpu-active6;
+			/delete-node/ gpu-active7;
+		};
+
+		cooling-maps {
+			map0 {
+				trip = <&gpu0_alert0>;
+				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+			};
+			/delete-node/ map1;
+			/delete-node/ map2;
+			/delete-node/ map3;
+			/delete-node/ map4;
+			/delete-node/ map5;
+			/delete-node/ map6;
+			/delete-node/ map7;
+		};
+	};
+};
